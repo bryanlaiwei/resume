@@ -45,6 +45,16 @@ footskip=1.0 cm
   % XeTeX/LuaTeX (e.g. Tectonic): load the same font via fontspec so the
   % layout matches pdfLaTeX/Overleaf
   \usepackage{sourcesanspro}
+  % ATS: turn off common ligatures (ff, fi, fl) in Latin Modern so text
+  % extraction reads "offices", not one ligature character. The format
+  % preloads Latin Modern, so drop the cached fonts to make them reload.
+  \def\UnicodeFontTeXLigatures{mapping=tex-text;-liga;}
+  \input{tulmr.fd}
+  \makeatletter
+  \@for\ser@:={m,b,bx}\do{\@for\shp@:={n,it,sl,sc}\do{%
+    \@for\siz@:={5,6,7,8,9,10,10.95,12,14.4,17.28,20.74,24.88,25}\do{%
+      \expandafter\let\csname TU/lmr/\ser@/\shp@/\siz@\endcsname\relax}}}
+  \makeatother
 \fi
 
 
@@ -249,7 +259,7 @@ footskip=1.0 cm
 \vspace{0.10 cm}
 
 \begin{onecolentry}
-\textbf{Tools \& DBs:} Git, AWS, Azure, Unity, Bun, PostgreSQL, MySQL, SQLite, MongoDB, ClickHouse, Convex, Tinybird
+\textbf{Tools \& DBs:} Git, Linux, AWS, Azure, Unity, Bun, PostgreSQL, MySQL, SQLite, MongoDB, ClickHouse, Convex
 \end{onecolentry}
 
 % \vspace{0.10 cm}
